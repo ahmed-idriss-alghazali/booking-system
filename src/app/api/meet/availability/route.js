@@ -1,0 +1,26 @@
+import { NextResponse } from 'next/server'
+import { getAvailableSlotsForDate } from '@/lib/microsoftMeetingService'
+
+export async function GET(request) {
+  try {
+    const { searchParams } = new URL(request.url)
+    const date = searchParams.get('date')
+    const allowImmediate = searchParams.get('allowImmediate') === 'true'
+
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return NextResponse.json(
+        { error: 'Please provide a valid date parameter in YYYY-MM-DD format.' },
+        { status: 400 }
+      )
+    }
+
+    const result = await getAvailableSlotsForDate(date, { allowImmediate })
+    return NextResponse.json(result)
+  } catch (error) {
+    console.error('[GET /api/meet/availability] Error:', error)
+    return NextResponse.json(
+      { error: error.message || 'Failed to check calendar availability.' },
+      { status: 500 }
+    )
+  }
+}
