@@ -1,4 +1,17 @@
-# Training Center Booking System
+# Booking System
+
+> Room reservations and executive meeting scheduling in one self-hosted app, with Outlook calendar sync and a zero-setup demo mode.
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Microsoft Graph](https://img.shields.io/badge/Microsoft%20Graph-API-0078D4?logo=microsoft)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+**[Quick start](#quick-start)** · **[Architecture](#architecture)** · **[Features](#features)**
+
+---
+
+## Overview
 
 A self-hosted booking platform with two connected tools:
 
@@ -6,6 +19,57 @@ A self-hosted booking platform with two connected tools:
 2. **Meeting scheduling** — visitors request a meeting with an executive, the assistant confirms it (online link or in-person location), and the meeting is placed on the host's Outlook calendar. Includes a daily "next-day schedule" digest email.
 
 Email, calendar, and list logging are powered by the **Microsoft Graph API** (Outlook / Teams / SharePoint). A **demo mode** lets the whole app run without any Microsoft account by simulating those integrations and capturing emails in an in-app outbox.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TD
+    V[Visitor] --> UI
+    R[Receptionist] --> UI
+    A[Assistant] --> UI
+
+    subgraph APP[Next.js 16 app on a Node server]
+        UI[Pages and UI<br/>React + FullCalendar] --> API[API routes<br/>auth, bookings, meet]
+        API --> SVC[Service layer<br/>db, email, meetings]
+    end
+
+    SVC --> DB[(data.json<br/>swappable store)]
+    SVC --> MS[Microsoft Graph API<br/>Mail, Outlook, SharePoint]
+    SVC -.demo mode.-> OUT[Demo outbox<br/>captured emails]
+```
+
+### Room booking flow
+
+```mermaid
+flowchart LR
+    A[Visitor picks a room] --> B[Checks availability calendar]
+    B --> C[Submits booking request]
+    C --> D{Receptionist review}
+    D -->|Accept| E[Approval email sent]
+    D -->|Reject with reason| F[Rejection email sent]
+    E --> G[Booking appears on room calendar]
+```
+
+### Meeting scheduling flow
+
+```mermaid
+sequenceDiagram
+    actor Guest
+    participant App as Booking app
+    participant Graph as Microsoft Graph
+    actor Assistant
+
+    Guest->>App: Request a 30-minute slot
+    App->>Graph: Read host Free/Busy
+    Graph-->>App: Available slots
+    App->>Assistant: Approval request
+    Assistant->>App: Accept (online link or location) or decline
+    App->>Graph: Create Outlook event
+    App->>Guest: Confirmation email
+    Note over App,Assistant: Daily digest of next-day schedule at 4:45 PM
+```
 
 ---
 
@@ -164,3 +228,23 @@ This project is a starter, not a hardened product:
 - The admin login is a single username/password with a cookie session. Replace it with real authentication (e.g. Auth.js, Clerk, or your SSO) before public use.
 - The JSON data store has no concurrency control. Use a real database for production traffic.
 - Rotate any credentials that were ever placed in a committed file.
+
+---
+
+## Roadmap
+
+- [ ] Replace JSON store with Postgres / Supabase (schema already in `supabase_schema.sql`)
+- [ ] Real authentication (Auth.js) with roles
+- [ ] `.ics` calendar download for guests
+- [ ] Rate limiting and spam protection on public forms
+- [ ] Docker image and `docker-compose.yml`
+- [ ] Automated tests for availability and double-booking logic
+- [ ] GitHub Actions CI (lint + build)
+
+## Contributing
+
+Issues and pull requests are welcome. Please open an issue first to discuss larger changes.
+
+## License
+
+MIT
