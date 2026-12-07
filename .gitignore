@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-demo/
 /out/
 
 # production
@@ -33,6 +34,8 @@ yarn-error.log*
 # env files - never commit real secrets (keep the example file)
 .env*
 !.env.example
+# demo-only configuration with no real secrets (see npm run demo)
+!.env.demo
 
 # local JSON data store (created at runtime; may contain personal data)
 /data.json

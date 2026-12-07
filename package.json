@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "demo": "node scripts/demo.mjs",
     "test:email": "node test-email.js"
   },
   "dependencies": {

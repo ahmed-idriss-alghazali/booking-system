@@ -1,8 +1,10 @@
 import fs from 'fs'
 import path from 'path'
 
-const dataFilePath = path.join(process.cwd(), 'data.json')
-const seedFilePath = path.join(process.cwd(), 'seed.json')
+// DATA_FILE lets the demo use its own store (demo-data.json) so it never touches
+// a real data.json. SEED_FILE is only read when the data file does not exist yet.
+const dataFilePath = path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.DATA_FILE || 'data.json')
+const seedFilePath = path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.SEED_FILE || 'seed.json')
 
 // Initialize data file if it doesn't exist.
 // If a seed file is present (used by the demo), start from it.
