@@ -293,6 +293,7 @@ If a `seed.json` file exists when the app first starts, its contents initialize 
 - `/api/bookings/send-custom` only sends to the email address stored on the referenced booking, so it cannot be used as a mail relay. In demo mode it only writes to the outbox.
 - Direct meeting scheduling and same-day availability are staff-only.
 - Approval links are built from `APP_BASE_URL` rather than the client-supplied `Origin` header.
+- After login, the `?next=` return address is resolved against the app's own origin and only honoured if it stays on that origin and points into `/admin` or `/meet/manage`; anything else (other hosts, `//` or `/\` tricks, control characters) goes to `/admin` (`src/lib/safeRedirect.js`).
 - In production (outside demo mode) the server refuses to start, and login is disabled, unless `SESSION_SECRET` is set and `ADMIN_PASSWORD` has been changed from its default.
 
 **Known limitations.** This is still a starter: there is a single shared staff account (no roles or per-user audit trail), no rate limiting on the login or public forms, and the JSON data store has no concurrency control. Use a real database and identity provider for high-traffic or multi-user deployments, and rotate any credentials that were ever placed in a committed file.

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { safeNextPath } from '@/lib/safeRedirect'
 
 export default function AdminLogin() {
   const [username, setUsername] = useState('')
@@ -21,9 +22,10 @@ export default function AdminLogin() {
       })
       
       if (res.ok) {
-        // Return to the page that required login (same-origin paths only).
-        const next = new URLSearchParams(window.location.search).get('next') || ''
-        const target = next.startsWith('/') && !next.startsWith('//') ? next : '/admin'
+        // Return to the staff page that required login; anything else
+        // (other origins, odd encodings) falls back to /admin.
+        const next = new URLSearchParams(window.location.search).get('next')
+        const target = safeNextPath(next, window.location.origin)
         router.push(target)
         router.refresh()
       } else if (res.status === 503) {
