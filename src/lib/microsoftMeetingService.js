@@ -18,8 +18,15 @@
 import crypto from 'crypto'
 import { getMeetings, getMeetingById, saveMeeting, updateMeeting } from '@/lib/db'
 import { sendCustomEmail } from '@/lib/emailService'
+import { safeEqual } from '@/lib/auth'
 
 const DEMO_MODE = process.env.DEMO_MODE === 'true'
+
+/** True when `token` matches the meeting's stored action token (constant time). */
+export function isValidMeetingToken(meeting, token) {
+  if (!meeting || !meeting.actionToken || !token || typeof token !== 'string') return false
+  return safeEqual(token, meeting.actionToken)
+}
 
 let cachedToken = null
 let tokenExpiresAt = 0
@@ -810,6 +817,7 @@ export async function respondToMeetingRequest({
   id,
   action, // 'accept' | 'decline'
   token = null,
+  isAdmin = false, // caller has a verified admin session
   meetingLink = '',
   meetingLocation = '',
   declineReason = '',
@@ -823,8 +831,9 @@ export async function respondToMeetingRequest({
     throw err
   }
 
-  if (token && existing.actionToken && token !== existing.actionToken) {
-    const err = new Error('Invalid action token.')
+  // Either a signed-in admin, or the one-time action token from the approval email.
+  if (!isAdmin && !isValidMeetingToken(existing, token)) {
+    const err = new Error('Invalid or missing action token.')
     err.code = 'FORBIDDEN'
     throw err
   }

@@ -81,6 +81,21 @@ export function saveBooking(booking) {
   return newBooking
 }
 
+/** A meeting record without server-side secrets (safe to send to an admin UI). */
+export function withoutMeetingSecrets(meeting) {
+  if (!meeting) return meeting
+  // eslint-disable-next-line no-unused-vars
+  const { actionToken, ...rest } = meeting
+  return rest
+}
+
+/** The subset of a meeting that may be echoed back to the public requester. */
+export function publicMeetingView(meeting) {
+  if (!meeting) return meeting
+  const { id, name, email, organization, date, start, end, meetingType, durationLabel, timezone, status } = meeting
+  return { id, name, email, organization, date, start, end, meetingType, durationLabel, timezone, status }
+}
+
 export function getMeetings() {
   return readDbData().meetings
 }

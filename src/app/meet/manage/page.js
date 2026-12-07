@@ -59,6 +59,8 @@ function ManageMeetingsContent() {
   const [processingId, setProcessingId] = useState(null)
   const [banner, setBanner] = useState(null)
   const [autoTriggered, setAutoTriggered] = useState(false)
+  // Signed-in staff see everything; a one-click email link (id + token) sees one request.
+  const [isAdmin, setIsAdmin] = useState(false)
 
   // Per-request link / location inputs for the Assistant
   const [confirmInputs, setConfirmInputs] = useState({})
@@ -90,9 +92,18 @@ function ManageMeetingsContent() {
   const loadRequests = useCallback(async () => {
     setLoading(true)
     try {
-      const res = await fetch('/api/meet/requests', { cache: 'no-store' })
+      const url =
+        queryId && queryToken
+          ? `/api/meet/requests?id=${encodeURIComponent(queryId)}&token=${encodeURIComponent(queryToken)}`
+          : '/api/meet/requests'
+      const res = await fetch(url, { cache: 'no-store' })
+      if (res.status === 401) {
+        window.location.href = '/admin/login?next=' + encodeURIComponent('/meet/manage')
+        return
+      }
       const data = await res.json()
       if (res.ok) {
+        setIsAdmin(Boolean(data.isAdmin))
         setMeetings(data.meetings || [])
         if (data.hostEmail) setHostEmail(data.hostEmail)
         if (data.assistantEmail) setAssistantEmail(data.assistantEmail)
@@ -102,11 +113,16 @@ function ManageMeetingsContent() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [queryId, queryToken])
 
   useEffect(() => {
     loadRequests()
   }, [loadRequests])
+
+  const handleLogout = async () => {
+    await fetch('/api/auth', { method: 'DELETE' })
+    window.location.href = '/admin/login'
+  }
 
   const loadDirectSlots = useCallback(async dateStr => {
     if (!dateStr) return
@@ -346,6 +362,7 @@ function ManageMeetingsContent() {
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+            {isAdmin && (
             <button
               type="button"
               disabled={sendingDigest}
@@ -370,6 +387,7 @@ function ManageMeetingsContent() {
                 ? 'Sending Schedule...'
                 : 'Email Next-Day Schedule to GM Now (Auto 4:45 PM)'}
             </button>
+            )}
 
             <Link
               href="/meet"
@@ -388,6 +406,25 @@ function ManageMeetingsContent() {
               <ArrowLeft size={14} />
               Public Booking Link
             </Link>
+
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={handleLogout}
+                style={{
+                  background: 'transparent',
+                  color: '#fff',
+                  border: '1px solid rgba(255,255,255,0.35)',
+                  padding: '10px 18px',
+                  borderRadius: '999px',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Sign out
+              </button>
+            )}
           </div>
         </div>
 
@@ -422,6 +459,7 @@ function ManageMeetingsContent() {
             Pending Requests ({pendingList.length}) &amp; History
           </button>
 
+          {isAdmin && (
           <button
             type="button"
             onClick={() => setActiveTab('direct')}
@@ -443,6 +481,7 @@ function ManageMeetingsContent() {
             <PlusCircle size={16} />
             Schedule a Meeting Directly
           </button>
+          )}
         </div>
 
         {banner && (
@@ -1171,7 +1210,7 @@ function ManageMeetingsContent() {
                               type="button"
                               disabled={processingId === req.id}
                               onClick={() =>
-                                handleDecision(req.id, 'accept', null, {
+                                handleDecision(req.id, 'accept', req.id === queryId ? queryToken : null, {
                                   meetingLink: isOnline ? inputVal : '',
                                   meetingLocation: !isOnline ? inputVal : '',
                                 })
@@ -1208,7 +1247,7 @@ function ManageMeetingsContent() {
                                   ''
                                 )
                                 if (reason !== null) {
-                                  handleDecision(req.id, 'decline', null, {
+                                  handleDecision(req.id, 'decline', req.id === queryId ? queryToken : null, {
                                     declineReason: reason,
                                   })
                                 }

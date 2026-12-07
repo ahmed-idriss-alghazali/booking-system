@@ -3,6 +3,8 @@ import {
   submitMeetingRequest,
   scheduleMeetingDirectly,
 } from '@/lib/microsoftMeetingService'
+import { isAdminRequest } from '@/lib/auth'
+import { publicMeetingView, withoutMeetingSecrets } from '@/lib/db'
 
 export async function POST(request) {
   try {
@@ -42,8 +44,11 @@ export async function POST(request) {
       )
     }
 
-    // If Assistant is scheduling directly (immediately confirmed)
+    // If Assistant is scheduling directly (immediately confirmed) — admin only
     if (directSchedule) {
+      if (!isAdminRequest(request)) {
+        return NextResponse.json({ error: 'Authentication required.' }, { status: 401 })
+      }
       const directResult = await scheduleMeetingDirectly({
         name: name.trim(),
         email: email.trim(),
@@ -59,12 +64,14 @@ export async function POST(request) {
       return NextResponse.json({
         success: true,
         ...directResult,
+        meeting: withoutMeetingSecrets(directResult.meeting),
       })
     }
 
-    const origin =
-      request.headers.get('origin') ||
-      `${request.nextUrl.protocol}//${request.nextUrl.host}`
+    // Base URL for the approve/decline links emailed to the assistant. Prefer the
+    // configured APP_BASE_URL so a forged Origin header cannot redirect the
+    // one-time action token to another site.
+    const origin = (process.env.APP_BASE_URL || request.nextUrl.origin).replace(/\/+$/, '')
 
     const result = await submitMeetingRequest({
       name: name.trim(),
@@ -78,9 +85,10 @@ export async function POST(request) {
       baseUrl: origin,
     })
 
+    // Never echo the action token (it authorises approve/decline) or internal IDs.
     return NextResponse.json({
       success: true,
-      ...result,
+      meeting: publicMeetingView(result.meeting),
     })
   } catch (error) {
     console.error('[POST /api/meet/book] Error:', error)
