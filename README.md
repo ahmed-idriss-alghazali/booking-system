@@ -7,7 +7,7 @@
 ![Microsoft Graph](https://img.shields.io/badge/Microsoft%20Graph-API-0078D4?logo=microsoft)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**[Quick start](#quick-start)** · **[Architecture](#architecture)** · **[Features](#features)**
+**[Screenshots](#screenshots)** · **[Quick start](#quick-start)** · **[Demo mode](#try-it-instantly-with-demo-mode)** · **[Security](#security)** · **[Architecture](#architecture)**
 
 ---
 
@@ -19,6 +19,32 @@ A self-hosted booking platform with two connected tools:
 2. **Meeting scheduling** — visitors request a meeting with an executive, the assistant confirms it (online link or in-person location), and the meeting is placed on the host's Outlook calendar. Includes a daily "next-day schedule" digest email.
 
 Email, calendar, and list logging are powered by the **Microsoft Graph API** (Outlook / Teams / SharePoint). A **demo mode** lets the whole app run without any Microsoft account by simulating those integrations and capturing emails in an in-app outbox.
+
+---
+
+## Screenshots
+
+All screenshots are taken in demo mode with generic sample data (`npm run demo`).
+
+| Room catalog | Room availability calendar |
+|---|---|
+| ![Room catalog](docs/screenshots/home.png) | ![Room availability calendar](docs/screenshots/booking-calendar.png) |
+
+| Booking request form | Staff login (required for admin pages) |
+|---|---|
+| ![Booking form](docs/screenshots/booking-form.png) | ![Admin login](docs/screenshots/admin-login.png) |
+
+| Receptionist dashboard | Room calendar (admin) |
+|---|---|
+| ![Receptionist dashboard](docs/screenshots/admin-dashboard.png) | ![Admin room calendar](docs/screenshots/admin-calendar.png) |
+
+| Meeting scheduling | Assistant approvals |
+|---|---|
+| ![Meeting scheduling](docs/screenshots/meet-scheduling.png) | ![Assistant portal](docs/screenshots/meet-manage.png) |
+
+| Demo outbox (captured emails) |
+|---|
+| ![Demo outbox](docs/screenshots/demo-outbox.png) |
 
 ---
 
@@ -131,14 +157,27 @@ Open http://localhost:3000
 
 ### Try it instantly with demo mode
 
-In `.env.local`:
-
-```env
-DEMO_MODE=true
-NEXT_PUBLIC_DEMO_MODE=true
+```bash
+npm install
+npm run demo          # or double-click "Start Demo.cmd" on Windows
 ```
 
-Then restart. Nothing is sent to Microsoft; emails appear at http://localhost:3000/demo.
+Open http://localhost:3000. The demo:
+
+- reads its settings from the committed `.env.demo` (neutral "Training Center" branding, `DEMO_MODE=true`) and **does not read or overwrite your `.env.local`**,
+- stores data in `demo-data.json` (seeded from `seed.json`; delete it to reset) instead of `data.json`,
+- builds into `.next-demo/`, so your normal `.next/` build is untouched,
+- captures every outgoing email in the outbox at http://localhost:3000/demo instead of sending it.
+
+| Page | URL |
+| --- | --- |
+| Room booking | http://localhost:3000 |
+| Meeting scheduling | http://localhost:3000/meet |
+| Assistant portal (staff) | http://localhost:3000/meet/manage |
+| Receptionist dashboard (staff) | http://localhost:3000/admin (demo login `admin` / `demo1234`) |
+| Demo control room + outbox | http://localhost:3000/demo |
+
+> The demo login and session secret in `.env.demo` are public. Never use them for a real deployment.
 
 ---
 
@@ -150,14 +189,18 @@ Copy `.env.example` to `.env.local`. The important groups:
 | --- | --- |
 | `NEXT_PUBLIC_ORG_NAME` / `NEXT_PUBLIC_ORG_SHORT_NAME` | Branding shown in the UI and emails |
 | `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_WEBSITE` | Contact details in email footers |
-| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | Receptionist dashboard login (change in production) |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | Staff login for `/admin` and `/meet/manage`. The default password is refused in production |
+| `SESSION_SECRET` | **Required in production.** Random string (32+ chars) used to sign admin session cookies. Generate with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+| `CRON_SECRET` | Optional. Lets an external scheduler call `/api/meet/daily-digest` with `Authorization: Bearer <CRON_SECRET>` |
+| `APP_BASE_URL` | Public URL of the app, used for the approve/decline links emailed to the assistant |
 | `AZURE_TENANT_ID` / `AZURE_CLIENT_ID` / `AZURE_CLIENT_SECRET` | Azure AD app for Microsoft Graph |
 | `MS365_EMAIL` | Mailbox used to send email |
 | `MS365_MEETING_HOST_EMAIL` | Mailbox whose Outlook calendar is booked |
 | `MS365_ASSISTANT_EMAIL` | Assistant who receives approval requests |
-| `MEETING_*` | Host name/title, timezone, working hours and days |
+| `MEETING_*` | Host name/title, timezone (IANA name, default `UTC`), working hours and days |
 | `SHAREPOINT_SITE_ID` / `SHAREPOINT_LIST_ID` | Optional SharePoint list logging |
 | `DEMO_MODE` / `NEXT_PUBLIC_DEMO_MODE` | Run without Microsoft (see above) |
+| `DATA_FILE` / `SEED_FILE` | Optional paths of the JSON data store and seed file (default `data.json` / `seed.json`) |
 
 > Never commit `.env.local`. It is already ignored by `.gitignore`.
 
@@ -191,17 +234,24 @@ src/
     meet/                   Public meeting request + assistant portal
     demo/                   Demo control room (emails outbox)
     api/
-      auth/                 Admin login/logout
+      auth/                 Admin login/logout (signed session cookie)
       bookings/             Booking CRUD + accept/reject + custom email
       meet/                 Availability, booking, requests, daily digest
       demo/outbox/          Captured demo emails
   components/               Booking modal, calendar, dashboard widgets
+  proxy.js                  Next.js 16 proxy: guards staff pages and admin APIs
+  instrumentation.js        Refuses to start in production without SESSION_SECRET
   lib/
+    auth.js                 HMAC-signed session tokens and route guards
     branding.js             Central branding config
     db.js                   JSON file data store (+ outbox + seed)
     emailService.js         Microsoft Graph email (or demo outbox)
     microsoftMeetingService.js  Outlook / Teams / SharePoint meeting logic
 public/                     Static assets
+docs/screenshots/           README screenshots (demo data)
+scripts/demo.mjs            `npm run demo` launcher (isolated demo environment)
+seed.json                   Generic demo seed data
+.env.demo                   Demo configuration (no real secrets)
 supabase_schema.sql         Optional reference schema for Supabase
 test-email.js               Graph email connectivity test
 ```
@@ -221,25 +271,43 @@ If a `seed.json` file exists when the app first starts, its contents initialize 
 
 ---
 
-## Security notes
+## Security
 
-This project is a starter, not a hardened product:
+**Staff authentication.** Logging in at `/admin/login` issues an HMAC-SHA256 signed, expiring (8 hours) session token in an `httpOnly`, `SameSite=Lax` cookie that is `Secure` in production. The token is signed with `SESSION_SECRET`; tampered or expired tokens are rejected. Logout clears the cookie.
 
-- The admin login is a single username/password with a cookie session. Replace it with real authentication (e.g. Auth.js, Clerk, or your SSO) before public use.
-- The JSON data store has no concurrency control. Use a real database for production traffic.
-- Rotate any credentials that were ever placed in a committed file.
+**What is protected.** `src/proxy.js` (the Next.js 16 replacement for `middleware.js`) runs before every protected request, and the sensitive route handlers verify the session again:
+
+| Route | Access |
+| --- | --- |
+| `/admin/**` (except `/admin/login`), `/meet/manage` | Staff session, otherwise redirect to login. `/meet/manage?id=…&token=…` links from the approval email show only that one request |
+| `POST /api/bookings/accept`, `/reject`, `/send-custom`, `PATCH /api/bookings` | Staff session, otherwise `401` |
+| `GET/POST /api/meet/daily-digest` | Staff session or `Authorization: Bearer <CRON_SECRET>` |
+| `GET /api/meet/requests` | Staff session, or a valid per-request action token for a single request |
+| `POST /api/meet/requests` (approve/decline) | Staff session or that request's action token |
+| `POST /api/bookings`, `POST /api/meet/book`, `GET /api/meet/availability` | Public |
+| `GET /api/bookings` | Public view only contains busy time ranges (no names, emails or phones); staff get full records |
+
+**Other safeguards.**
+
+- Meeting action tokens are random, compared in constant time and never returned by any API response.
+- `/api/bookings/send-custom` only sends to the email address stored on the referenced booking, so it cannot be used as a mail relay. In demo mode it only writes to the outbox.
+- Direct meeting scheduling and same-day availability are staff-only.
+- Approval links are built from `APP_BASE_URL` rather than the client-supplied `Origin` header.
+- In production (outside demo mode) the server refuses to start, and login is disabled, unless `SESSION_SECRET` is set and `ADMIN_PASSWORD` has been changed from its default.
+
+**Known limitations.** This is still a starter: there is a single shared staff account (no roles or per-user audit trail), no rate limiting on the login or public forms, and the JSON data store has no concurrency control. Use a real database and identity provider for high-traffic or multi-user deployments, and rotate any credentials that were ever placed in a committed file.
 
 ---
 
 ## Roadmap
 
 - [ ] Replace JSON store with Postgres / Supabase (schema already in `supabase_schema.sql`)
-- [ ] Real authentication (Auth.js) with roles
+- [ ] Per-user accounts and roles (e.g. Auth.js or SSO) on top of the signed-session login
 - [ ] `.ics` calendar download for guests
 - [ ] Rate limiting and spam protection on public forms
 - [ ] Docker image and `docker-compose.yml`
 - [ ] Automated tests for availability and double-booking logic
-- [ ] GitHub Actions CI (lint + build)
+- [x] GitHub Actions CI (build)
 
 ## Contributing
 
@@ -247,4 +315,4 @@ Issues and pull requests are welcome. Please open an issue first to discuss larg
 
 ## License
 
-MIT
+[MIT](LICENSE) © 2026 Ahmed Alghazali
