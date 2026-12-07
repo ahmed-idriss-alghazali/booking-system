@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getBookings, saveBooking, updateBookingStatus } from '@/lib/db'
+import { getBookings, saveBooking, updateBookingStatus, bookingCustomerName } from '@/lib/db'
 import { sendAcceptanceEmail, sendRejectionEmail } from '@/lib/emailService'
 
 export async function GET() {
@@ -63,7 +63,7 @@ export async function PATCH(request) {
       if (updated.status === 'accepted') {
         await sendAcceptanceEmail({
           to: updated.email,
-          customerName: updated.customer,
+          customerName: bookingCustomerName(updated),
           room: updated.room,
           date: updated.date,
           start: updated.start,
@@ -74,7 +74,7 @@ export async function PATCH(request) {
       } else if (updated.status === 'rejected') {
         await sendRejectionEmail({
           to: updated.email,
-          customerName: updated.customer,
+          customerName: bookingCustomerName(updated),
           room: updated.room,
           date: updated.date,
           start: updated.start,

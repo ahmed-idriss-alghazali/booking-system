@@ -68,7 +68,7 @@ export default function AdminReports() {
               {accepted.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).map(req => (
                 <tr key={req.id}>
                   <td>
-                    <div style={{ fontWeight: 'bold', color: 'var(--n)' }}>{req.customer}</div>
+                    <div style={{ fontWeight: 'bold', color: 'var(--n)' }}>{req.customer || req.name}</div>
                     <div style={{ fontSize: '13px', color: 'var(--m)' }}>{req.email}</div>
                   </td>
                   <td style={{ fontWeight: 'bold' }}>{req.room}</td>

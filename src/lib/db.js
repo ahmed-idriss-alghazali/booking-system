@@ -56,6 +56,14 @@ function materializeSeed(raw) {
   return clone
 }
 
+/**
+ * Display name of the person who made a booking. The app stores it as
+ * `customer`; older data and seed files used `name`, so fall back to that.
+ */
+export function bookingCustomerName(booking) {
+  return (booking && (booking.customer || booking.name)) || ''
+}
+
 export function getBookings() {
   return readDbData().bookings
 }

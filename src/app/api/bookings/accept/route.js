@@ -6,7 +6,7 @@
  */
 
 import { NextResponse } from 'next/server'
-import { getBookings, updateBookingStatus } from '@/lib/db'
+import { getBookings, updateBookingStatus, bookingCustomerName } from '@/lib/db'
 import { sendAcceptanceEmail } from '@/lib/emailService'
 
 export async function POST(request) {
@@ -69,7 +69,7 @@ export async function POST(request) {
     try {
       await sendAcceptanceEmail({
         to: updated.email,
-        customerName: updated.customer,
+        customerName: bookingCustomerName(updated),
         room: updated.room,
         date: updated.date,
         start: updated.start,

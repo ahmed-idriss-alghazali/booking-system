@@ -69,7 +69,7 @@ function RejectModal({ booking, onConfirm, onCancel, loading }) {
             </h3>
           </div>
           <p style={{ margin: 0, fontSize: '13px', color: 'var(--m, #6b7280)' }}>
-            This will reject <strong style={{ color: 'var(--n, #111)' }}>{booking?.customer}</strong>'s
+            This will reject <strong style={{ color: 'var(--n, #111)' }}>{booking?.customer || booking?.name}</strong>'s
             request for <strong style={{ color: 'var(--n, #111)' }}>{booking?.room}</strong> on {booking?.date}.
             A rejection email will be sent automatically.
           </p>
@@ -282,7 +282,7 @@ export default function PendingRequests() {
               {requests.map(req => (
                 <tr key={req.id}>
                   <td>
-                    <div style={{ fontWeight: 'bold', color: 'var(--n)' }}>{req.customer}</div>
+                    <div style={{ fontWeight: 'bold', color: 'var(--n)' }}>{req.customer || req.name}</div>
                     <div style={{ fontSize: '13px', color: 'var(--m)' }}>{req.email}</div>
                   </td>
                   <td style={{ fontWeight: 'bold' }}>{req.room}</td>
