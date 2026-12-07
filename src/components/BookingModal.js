@@ -163,7 +163,7 @@ export default function BookingModal({ room, onClose }) {
               <div className="flex gap-4">
                 <div className="input-group" style={{ flex: 1 }}>
                   <label>Phone Number</label>
-                  <input required value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} placeholder="+218 91 123 4567" />
+                  <input required value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} placeholder="+000 555 0100" />
                 </div>
                 <div className="input-group" style={{ flex: 1 }}>
                   <label>Number of Attendees</label>
