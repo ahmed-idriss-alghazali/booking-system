@@ -6,10 +6,15 @@
  */
 
 import { NextResponse } from 'next/server'
+import { requireAdmin } from '@/lib/auth'
 import { getBookings, updateBookingStatus, bookingCustomerName } from '@/lib/db'
 import { sendRejectionEmail } from '@/lib/emailService'
 
 export async function POST(request) {
+  // Admin only (also enforced by src/proxy.js).
+  const denied = requireAdmin(request)
+  if (denied) return denied
+
   try {
     // ── 1. Parse & Validate ────────────────────────────────────────────────
     let body

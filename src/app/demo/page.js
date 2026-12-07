@@ -39,6 +39,9 @@ export default function DemoControlRoom() {
     try {
       const res = await fetch('/api/meet/daily-digest', { method: 'POST' })
       const data = await res.json()
+      if (res.status === 401) {
+        throw new Error('Staff only: log in at /admin/login first, then try again.')
+      }
       if (!res.ok) throw new Error(data.error || 'Failed to generate digest.')
       setBanner({ type: 'success', text: 'Daily schedule digest generated. See it below.' })
       await loadOutbox()

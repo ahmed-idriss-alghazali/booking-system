@@ -21,8 +21,13 @@ export default function AdminLogin() {
       })
       
       if (res.ok) {
-        router.push('/admin')
+        // Return to the page that required login (same-origin paths only).
+        const next = new URLSearchParams(window.location.search).get('next') || ''
+        const target = next.startsWith('/') && !next.startsWith('//') ? next : '/admin'
+        router.push(target)
         router.refresh()
+      } else if (res.status === 503) {
+        setError('Admin login is not configured on this server (SESSION_SECRET / ADMIN_PASSWORD).')
       } else {
         setError('Invalid username or password')
       }
