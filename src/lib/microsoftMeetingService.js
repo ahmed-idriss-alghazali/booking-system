@@ -488,35 +488,35 @@ async function createOutlookCalendarEvent({
       : meetingLocation || 'In-Person'
 
   const bodyHtml = `
-    <div style="font-family: Arial, sans-serif; color: #111527; line-height: 1.6;">
-      <h3 style="margin-bottom: 12px; color: #111527;">Confirmed Meeting (${escapeHtml(
+    <div style="font-family: Arial, sans-serif; color: #18181b; line-height: 1.6;">
+      <h3 style="margin-bottom: 12px; color: #18181b;">Confirmed Meeting (${escapeHtml(
         meetingType === 'online' ? 'Online' : 'In-Person'
       )})</h3>
       <table cellpadding="6" cellspacing="0" style="border-collapse: collapse;">
         <tr>
-          <td style="font-weight: bold; color: #6B6F85;">Guest Name:</td>
+          <td style="font-weight: bold; color: #71717a;">Guest Name:</td>
           <td>${escapeHtml(name)}</td>
         </tr>
         <tr>
-          <td style="font-weight: bold; color: #6B6F85;">Organization:</td>
+          <td style="font-weight: bold; color: #71717a;">Organization:</td>
           <td>${escapeHtml(organization || 'Not specified')}</td>
         </tr>
         <tr>
-          <td style="font-weight: bold; color: #6B6F85;">Email:</td>
+          <td style="font-weight: bold; color: #71717a;">Email:</td>
           <td><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td>
         </tr>
         <tr>
-          <td style="font-weight: bold; color: #6B6F85;">Date &amp; Time:</td>
+          <td style="font-weight: bold; color: #71717a;">Date &amp; Time:</td>
           <td>${escapeHtml(date)} &bull; ${escapeHtml(start)} – ${escapeHtml(end)} (${escapeHtml(durationLabel)}, ${escapeHtml(config.timezone)})</td>
         </tr>
         <tr>
-          <td style="font-weight: bold; color: #6B6F85;">Meeting Type:</td>
+          <td style="font-weight: bold; color: #71717a;">Meeting Type:</td>
           <td><strong>${escapeHtml(meetingType === 'online' ? 'Online Meeting' : 'In-Person Meeting')}</strong></td>
         </tr>
         ${
           meetingType === 'online' && meetingLink
             ? `<tr>
-                <td style="font-weight: bold; color: #6B6F85;">Meeting Link:</td>
+                <td style="font-weight: bold; color: #71717a;">Meeting Link:</td>
                 <td><a href="${escapeHtml(meetingLink)}">${escapeHtml(meetingLink)}</a></td>
               </tr>`
             : ''
@@ -524,7 +524,7 @@ async function createOutlookCalendarEvent({
         ${
           meetingType === 'in-person' && meetingLocation
             ? `<tr>
-                <td style="font-weight: bold; color: #6B6F85;">Location / Place:</td>
+                <td style="font-weight: bold; color: #71717a;">Location / Place:</td>
                 <td><strong>${escapeHtml(meetingLocation)}</strong></td>
               </tr>`
             : ''
@@ -532,7 +532,7 @@ async function createOutlookCalendarEvent({
         ${
           notes
             ? `<tr>
-                <td style="font-weight: bold; color: #6B6F85; vertical-align: top;">Topic / Notes:</td>
+                <td style="font-weight: bold; color: #71717a; vertical-align: top;">Topic / Notes:</td>
                 <td>${escapeHtml(notes)}</td>
               </tr>`
             : ''
@@ -1357,14 +1357,14 @@ function buildAssistantApprovalRequestEmailHtml({
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
         <tr>
-          <td style="background:#111527;padding:28px 36px;text-align:center;">
-            <div style="font-size:12px;color:#F9BA1C;letter-spacing:3px;text-transform:uppercase;font-weight:700;">Executive Assistant Action Required</div>
+          <td style="background:#18181b;padding:28px 36px;text-align:center;">
+            <div style="font-size:12px;color:#f472b6;letter-spacing:3px;text-transform:uppercase;font-weight:700;">Executive Assistant Action Required</div>
             <div style="font-size:22px;font-weight:700;color:#ffffff;margin-top:6px;">New ${isOnline ? 'Online' : 'In-Person'} Meeting Request</div>
           </td>
         </tr>
         <tr>
           <td style="padding:28px 36px 0;">
-            <p style="color:#374151;font-size:15px;line-height:1.7;margin:0;">
+            <p style="color:#3f3f46;font-size:15px;line-height:1.7;margin:0;">
               <strong>${escapeHtml(name)}</strong>${organization ? ` from <strong>${escapeHtml(organization)}</strong>` : ''} has requested an <strong>${isOnline ? 'Online' : 'In-Person'}</strong> meeting with <strong>${escapeHtml(hostName)}</strong>.
               <br/><br/>
               To confirm this request, please open the confirmation portal below to ${
@@ -1377,29 +1377,29 @@ function buildAssistantApprovalRequestEmailHtml({
         </tr>
         <tr>
           <td style="padding:20px 36px 0;">
-            <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border-radius:10px;border-left:4px solid #F9BA1C;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#fafafa;border-radius:10px;border-left:4px solid #db2777;">
               <tr>
                 <td style="padding:12px 20px;border-bottom:1px solid #e5e7eb;">
                   <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Requested Date &amp; Time</div>
-                  <div style="font-size:16px;font-weight:700;color:#111527;margin-top:4px;">${escapeHtml(date)} &bull; ${escapeHtml(start)} &ndash; ${escapeHtml(end)} (${escapeHtml(durationLabel)}, ${escapeHtml(timezone)})</div>
+                  <div style="font-size:16px;font-weight:700;color:#18181b;margin-top:4px;">${escapeHtml(date)} &bull; ${escapeHtml(start)} &ndash; ${escapeHtml(end)} (${escapeHtml(durationLabel)}, ${escapeHtml(timezone)})</div>
                 </td>
               </tr>
               <tr>
                 <td style="padding:12px 20px;border-bottom:1px solid #e5e7eb;">
                   <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Meeting Format</div>
-                  <div style="font-size:15px;font-weight:700;color:#111527;margin-top:4px;">${isOnline ? 'Online Meeting (Requires Meeting Link)' : 'In-Person Meeting (Requires Location / Place)'}</div>
+                  <div style="font-size:15px;font-weight:700;color:#18181b;margin-top:4px;">${isOnline ? 'Online Meeting (Requires Meeting Link)' : 'In-Person Meeting (Requires Location / Place)'}</div>
                 </td>
               </tr>
               <tr>
                 <td style="padding:12px 20px;border-bottom:1px solid #e5e7eb;">
                   <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Requester</div>
-                  <div style="font-size:15px;font-weight:700;color:#111527;margin-top:4px;">${escapeHtml(name)} (${escapeHtml(email)})</div>
+                  <div style="font-size:15px;font-weight:700;color:#18181b;margin-top:4px;">${escapeHtml(name)} (${escapeHtml(email)})</div>
                 </td>
               </tr>
               <tr>
                 <td style="padding:12px 20px;${notes ? 'border-bottom:1px solid #e5e7eb;' : ''}">
                   <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Organization</div>
-                  <div style="font-size:15px;color:#111527;margin-top:4px;">${escapeHtml(organization || 'Not specified')}</div>
+                  <div style="font-size:15px;color:#18181b;margin-top:4px;">${escapeHtml(organization || 'Not specified')}</div>
                 </td>
               </tr>
               ${
@@ -1407,7 +1407,7 @@ function buildAssistantApprovalRequestEmailHtml({
                   ? `<tr>
                       <td style="padding:12px 20px;">
                         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Topic / Notes</div>
-                        <div style="font-size:14px;color:#374151;margin-top:4px;">${escapeHtml(notes)}</div>
+                        <div style="font-size:14px;color:#3f3f46;margin-top:4px;">${escapeHtml(notes)}</div>
                       </td>
                     </tr>`
                   : ''
@@ -1459,14 +1459,14 @@ function buildGuestPendingEmailHtml({
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
         <tr>
-          <td style="background:#111527;padding:28px 36px;text-align:center;">
-            <div style="font-size:12px;color:#F9BA1C;letter-spacing:3px;text-transform:uppercase;font-weight:700;">Pending Confirmation</div>
+          <td style="background:#18181b;padding:28px 36px;text-align:center;">
+            <div style="font-size:12px;color:#f472b6;letter-spacing:3px;text-transform:uppercase;font-weight:700;">Pending Confirmation</div>
             <div style="font-size:22px;font-weight:700;color:#ffffff;margin-top:6px;">Meeting Request Received</div>
           </td>
         </tr>
         <tr>
           <td style="padding:28px 36px 0;">
-            <p style="color:#374151;font-size:15px;line-height:1.7;margin:0;">
+            <p style="color:#3f3f46;font-size:15px;line-height:1.7;margin:0;">
               Hello <strong>${escapeHtml(name)}</strong>,<br/><br/>
               Your request for an <strong>${isOnline ? 'Online' : 'In-Person'}</strong> meeting with <strong>${escapeHtml(hostName)}</strong> has been received and is awaiting confirmation. Once approved, you will receive a confirmation email with the ${
                 isOnline ? 'online meeting link' : 'meeting location'
@@ -1476,17 +1476,17 @@ function buildGuestPendingEmailHtml({
         </tr>
         <tr>
           <td style="padding:20px 36px 32px;">
-            <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border-radius:10px;border-left:4px solid #F9BA1C;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#fafafa;border-radius:10px;border-left:4px solid #db2777;">
               <tr>
                 <td style="padding:12px 20px;border-bottom:1px solid #e5e7eb;">
                   <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Requested Date &amp; Time</div>
-                  <div style="font-size:16px;font-weight:700;color:#111527;margin-top:4px;">${escapeHtml(date)} &bull; ${escapeHtml(start)} &ndash; ${escapeHtml(end)} (${escapeHtml(durationLabel)}, ${escapeHtml(timezone)})</div>
+                  <div style="font-size:16px;font-weight:700;color:#18181b;margin-top:4px;">${escapeHtml(date)} &bull; ${escapeHtml(start)} &ndash; ${escapeHtml(end)} (${escapeHtml(durationLabel)}, ${escapeHtml(timezone)})</div>
                 </td>
               </tr>
               <tr>
                 <td style="padding:12px 20px;${organization || notes ? 'border-bottom:1px solid #e5e7eb;' : ''}">
                   <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Format</div>
-                  <div style="font-size:15px;font-weight:700;color:#111527;margin-top:4px;">${isOnline ? 'Online Meeting' : 'In-Person Meeting'}</div>
+                  <div style="font-size:15px;font-weight:700;color:#18181b;margin-top:4px;">${isOnline ? 'Online Meeting' : 'In-Person Meeting'}</div>
                 </td>
               </tr>
               ${
@@ -1494,7 +1494,7 @@ function buildGuestPendingEmailHtml({
                   ? `<tr>
                       <td style="padding:12px 20px;${notes ? 'border-bottom:1px solid #e5e7eb;' : ''}">
                         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Organization</div>
-                        <div style="font-size:15px;color:#111527;margin-top:4px;">${escapeHtml(organization)}</div>
+                        <div style="font-size:15px;color:#18181b;margin-top:4px;">${escapeHtml(organization)}</div>
                       </td>
                     </tr>`
                   : ''
@@ -1504,7 +1504,7 @@ function buildGuestPendingEmailHtml({
                   ? `<tr>
                       <td style="padding:12px 20px;">
                         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Topic / Notes</div>
-                        <div style="font-size:14px;color:#374151;margin-top:4px;">${escapeHtml(notes)}</div>
+                        <div style="font-size:14px;color:#3f3f46;margin-top:4px;">${escapeHtml(notes)}</div>
                       </td>
                     </tr>`
                   : ''
@@ -1548,14 +1548,14 @@ function buildApprovedMeetingEmailHtml({
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
         <tr>
-          <td style="background:#111527;padding:28px 36px;text-align:center;">
+          <td style="background:#18181b;padding:28px 36px;text-align:center;">
             <span style="display:inline-block;background:#dcfce7;color:#15803d;padding:6px 18px;border-radius:999px;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;">&#10003; Approved &amp; Scheduled</span>
             <div style="font-size:22px;font-weight:700;color:#ffffff;margin-top:10px;">Meeting Confirmed</div>
           </td>
         </tr>
         <tr>
           <td style="padding:28px 36px 0;">
-            <p style="color:#374151;font-size:15px;line-height:1.7;margin:0;">
+            <p style="color:#3f3f46;font-size:15px;line-height:1.7;margin:0;">
               Hello <strong>${escapeHtml(name)}</strong>,<br/><br/>
               Your <strong>${isOnline ? 'Online' : 'In-Person'}</strong> meeting with <strong>${escapeHtml(hostName)}</strong> has been confirmed and scheduled. Please find the details below.
             </p>
@@ -1563,20 +1563,20 @@ function buildApprovedMeetingEmailHtml({
         </tr>
         <tr>
           <td style="padding:20px 36px 0;">
-            <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border-radius:10px;border-left:4px solid #16a34a;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#fafafa;border-radius:10px;border-left:4px solid #16a34a;">
               <tr>
                 <td style="padding:12px 20px;border-bottom:1px solid #e5e7eb;">
                   <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Date &amp; Time</div>
-                  <div style="font-size:16px;font-weight:700;color:#111527;margin-top:4px;">${escapeHtml(date)} &bull; ${escapeHtml(start)} &ndash; ${escapeHtml(end)} (${escapeHtml(durationLabel)}, ${escapeHtml(timezone)})</div>
+                  <div style="font-size:16px;font-weight:700;color:#18181b;margin-top:4px;">${escapeHtml(date)} &bull; ${escapeHtml(start)} &ndash; ${escapeHtml(end)} (${escapeHtml(durationLabel)}, ${escapeHtml(timezone)})</div>
                 </td>
               </tr>
               <tr>
                 <td style="padding:12px 20px;border-bottom:1px solid #e5e7eb;">
                   <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">${isOnline ? 'Online Meeting Link' : 'Meeting Location / Place'}</div>
-                  <div style="font-size:15px;font-weight:700;color:#111527;margin-top:4px;">
+                  <div style="font-size:15px;font-weight:700;color:#18181b;margin-top:4px;">
                     ${
                       isOnline
-                        ? `<a href="${escapeHtml(meetingLink)}" style="color:#4f46e5;text-decoration:underline;">${escapeHtml(meetingLink)}</a>`
+                        ? `<a href="${escapeHtml(meetingLink)}" style="color:#0f766e;text-decoration:underline;">${escapeHtml(meetingLink)}</a>`
                         : escapeHtml(meetingLocation)
                     }
                   </div>
@@ -1587,7 +1587,7 @@ function buildApprovedMeetingEmailHtml({
                   ? `<tr>
                       <td style="padding:12px 20px;${notes ? 'border-bottom:1px solid #e5e7eb;' : ''}">
                         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Organization</div>
-                        <div style="font-size:15px;color:#111527;margin-top:4px;">${escapeHtml(organization)}</div>
+                        <div style="font-size:15px;color:#18181b;margin-top:4px;">${escapeHtml(organization)}</div>
                       </td>
                     </tr>`
                   : ''
@@ -1597,7 +1597,7 @@ function buildApprovedMeetingEmailHtml({
                   ? `<tr>
                       <td style="padding:12px 20px;">
                         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;">Topic / Notes</div>
-                        <div style="font-size:14px;color:#374151;margin-top:4px;">${escapeHtml(notes)}</div>
+                        <div style="font-size:14px;color:#3f3f46;margin-top:4px;">${escapeHtml(notes)}</div>
                       </td>
                     </tr>`
                   : ''
@@ -1609,7 +1609,7 @@ function buildApprovedMeetingEmailHtml({
           isOnline && meetingLink
             ? `<tr>
                 <td style="padding:24px 36px;text-align:center;">
-                  <a href="${escapeHtml(meetingLink)}" style="display:inline-block;background:#4f46e5;color:#ffffff;padding:13px 28px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;">
+                  <a href="${escapeHtml(meetingLink)}" style="display:inline-block;background:#0f766e;color:#ffffff;padding:13px 28px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;">
                     Join Online Meeting
                   </a>
                 </td>
@@ -1646,20 +1646,20 @@ function buildGuestDeclinedEmailHtml({
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
         <tr>
-          <td style="background:#111527;padding:28px 36px;text-align:center;">
+          <td style="background:#18181b;padding:28px 36px;text-align:center;">
             <span style="display:inline-block;background:#fee2e2;color:#dc2626;padding:6px 18px;border-radius:999px;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;">Unable to Accommodate</span>
             <div style="font-size:22px;font-weight:700;color:#ffffff;margin-top:10px;">Meeting Request Update</div>
           </td>
         </tr>
         <tr>
           <td style="padding:28px 36px 24px;">
-            <p style="color:#374151;font-size:15px;line-height:1.7;margin:0;">
+            <p style="color:#3f3f46;font-size:15px;line-height:1.7;margin:0;">
               Hello <strong>${escapeHtml(name)}</strong>,<br/><br/>
               Thank you for reaching out. Unfortunately, <strong>${escapeHtml(hostName)}</strong> is unable to accommodate the requested meeting on <strong>${escapeHtml(date)} (${escapeHtml(start)} &ndash; ${escapeHtml(end)}, ${escapeHtml(timezone)})</strong>.
             </p>
             ${
               declineReason
-                ? `<div style="margin-top:18px;background:#fff8f0;border:1px solid #fcd7aa;border-radius:8px;padding:14px 18px;color:#374151;font-size:14px;">
+                ? `<div style="margin-top:18px;background:#fdf2f8;border:1px solid #fbcfe8;border-radius:8px;padding:14px 18px;color:#3f3f46;font-size:14px;">
                     <strong>Note:</strong> ${escapeHtml(declineReason)}
                   </div>`
                 : ''
@@ -1691,10 +1691,10 @@ function buildNextDayScheduleDigestHtml({ dateStr, timezone, hostName, items }) 
           .map(
             item => `
             <tr>
-              <td style="padding:12px 16px;border-bottom:1px solid #e5e7eb;font-weight:700;color:#111527;white-space:nowrap;font-size:13.5px;">
+              <td style="padding:12px 16px;border-bottom:1px solid #e5e7eb;font-weight:700;color:#18181b;white-space:nowrap;font-size:13.5px;">
                 ${escapeHtml(item.start)}${item.end ? ` – ${escapeHtml(item.end)}` : ''}
               </td>
-              <td style="padding:12px 16px;border-bottom:1px solid #e5e7eb;font-size:13.5px;color:#111527;">
+              <td style="padding:12px 16px;border-bottom:1px solid #e5e7eb;font-size:13.5px;color:#18181b;">
                 <div style="font-weight:700;">${escapeHtml(item.subject)}</div>
                 ${
                   item.attendee && item.attendee !== '—'
@@ -1703,21 +1703,21 @@ function buildNextDayScheduleDigestHtml({ dateStr, timezone, hostName, items }) 
                 }
                 ${
                   item.notes
-                    ? `<div style="font-size:12px;color:#374151;margin-top:4px;"><em>${escapeHtml(item.notes)}</em></div>`
+                    ? `<div style="font-size:12px;color:#3f3f46;margin-top:4px;"><em>${escapeHtml(item.notes)}</em></div>`
                     : ''
                 }
               </td>
-              <td style="padding:12px 16px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111527;">
+              <td style="padding:12px 16px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#18181b;">
                 <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:${
-                  item.mode === 'Online' ? '#e0e7ff' : '#fef3c7'
-                };color:${item.mode === 'Online' ? '#4338ca' : '#92400e'};">
+                  item.mode === 'Online' ? '#ccfbf1' : '#ede9fe'
+                };color:${item.mode === 'Online' ? '#0f766e' : '#6d28d9'};">
                   ${escapeHtml(item.mode)}
                 </span>
               </td>
-              <td style="padding:12px 16px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#374151;">
+              <td style="padding:12px 16px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#3f3f46;">
                 ${
                   String(item.locationOrLink || '').startsWith('http')
-                    ? `<a href="${escapeHtml(item.locationOrLink)}" style="color:#4f46e5;font-weight:600;">Join Link</a>`
+                    ? `<a href="${escapeHtml(item.locationOrLink)}" style="color:#0f766e;font-weight:600;">Join Link</a>`
                     : escapeHtml(item.locationOrLink)
                 }
               </td>
@@ -1736,8 +1736,8 @@ function buildNextDayScheduleDigestHtml({ dateStr, timezone, hostName, items }) 
     <tr><td align="center">
       <table width="680" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
         <tr>
-          <td style="background:#111527;padding:28px 36px;text-align:center;">
-            <div style="font-size:11px;color:#F9BA1C;letter-spacing:3px;text-transform:uppercase;font-weight:700;">Daily 4:45 PM Schedule Digest</div>
+          <td style="background:#18181b;padding:28px 36px;text-align:center;">
+            <div style="font-size:11px;color:#f472b6;letter-spacing:3px;text-transform:uppercase;font-weight:700;">Daily 4:45 PM Schedule Digest</div>
             <div style="font-size:22px;font-weight:700;color:#ffffff;margin-top:6px;">Tomorrow's Schedule (${escapeHtml(dateStr)})</div>
             <div style="font-size:13px;color:#9ca3af;margin-top:4px;">${escapeHtml(hostName)} &bull; ${escapeHtml(timezone)}</div>
           </td>
@@ -1746,7 +1746,7 @@ function buildNextDayScheduleDigestHtml({ dateStr, timezone, hostName, items }) 
           <td style="padding:28px 32px;">
             <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;border-collapse:collapse;">
               <thead>
-                <tr style="background:#f8fafc;">
+                <tr style="background:#fafafa;">
                   <th style="padding:12px 16px;text-align:left;font-size:11px;text-transform:uppercase;color:#6b7280;border-bottom:1px solid #e5e7eb;">Time</th>
                   <th style="padding:12px 16px;text-align:left;font-size:11px;text-transform:uppercase;color:#6b7280;border-bottom:1px solid #e5e7eb;">Meeting / Attendee</th>
                   <th style="padding:12px 16px;text-align:left;font-size:11px;text-transform:uppercase;color:#6b7280;border-bottom:1px solid #e5e7eb;">Format</th>

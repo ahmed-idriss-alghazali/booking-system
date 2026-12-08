@@ -29,19 +29,19 @@ export default function AdminDashboard() {
         <button 
           onClick={() => setView('pending')}
           className="cta"
-          style={{ background: view === 'pending' ? 'var(--n)' : 'var(--s)', color: view === 'pending' ? 'var(--g)' : 'var(--n)', padding: '12px 24px' }}>
+          style={{ background: view === 'pending' ? 'var(--n)' : 'var(--s)', color: view === 'pending' ? 'var(--gl)' : 'var(--n)', padding: '12px 24px' }}>
           Pending Requests
         </button>
         <button 
           onClick={() => setView('calendar')}
           className="cta"
-          style={{ background: view === 'calendar' ? 'var(--n)' : 'var(--s)', color: view === 'calendar' ? 'var(--g)' : 'var(--n)', padding: '12px 24px' }}>
+          style={{ background: view === 'calendar' ? 'var(--n)' : 'var(--s)', color: view === 'calendar' ? 'var(--gl)' : 'var(--n)', padding: '12px 24px' }}>
           Room Calendar
         </button>
         <button 
           onClick={() => setView('report')}
           className="cta"
-          style={{ background: view === 'report' ? 'var(--n)' : 'var(--s)', color: view === 'report' ? 'var(--g)' : 'var(--n)', padding: '12px 24px' }}>
+          style={{ background: view === 'report' ? 'var(--n)' : 'var(--s)', color: view === 'report' ? 'var(--gl)' : 'var(--n)', padding: '12px 24px' }}>
           Reports
         </button>
       </div>

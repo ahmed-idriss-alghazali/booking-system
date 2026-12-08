@@ -309,7 +309,7 @@ export default function MeetBookingClient({
       style={{
         minHeight: '100vh',
         background:
-          'radial-gradient(ellipse at 70% 20%, #1F253C 0%, #111527 60%, #0A0D1B 100%)',
+          'radial-gradient(ellipse at 85% 0%, rgba(219,39,119,0.22) 0%, transparent 45%), radial-gradient(ellipse at 70% 20%, #27272a 0%, #18181b 60%, #09090b 100%)',
         padding: '48px 20px 70px',
       }}
     >
@@ -326,7 +326,7 @@ export default function MeetBookingClient({
           }}
         >
           <div>
-            <div className="eb" style={{ marginBottom: '6px' }}>
+            <div className="eb" style={{ marginBottom: '6px', color: 'var(--gl)' }}>
               MEETING RESERVATION &bull; ONLINE OR IN-PERSON
             </div>
             <h1
@@ -350,7 +350,7 @@ export default function MeetBookingClient({
               gap: '8px',
               background: 'rgba(255,255,255,0.08)',
               color: '#fff',
-              border: '1px solid rgba(249,186,28,0.35)',
+              border: '1px solid rgba(219,39,119,0.35)',
               padding: '10px 18px',
               borderRadius: '999px',
               fontSize: '13px',
@@ -361,12 +361,12 @@ export default function MeetBookingClient({
           >
             {copiedLink ? (
               <>
-                <Check size={15} color="#F9BA1C" />
-                <span style={{ color: '#F9BA1C' }}>Booking Link Copied!</span>
+                <Check size={15} color="#f472b6" />
+                <span style={{ color: '#f472b6' }}>Booking Link Copied!</span>
               </>
             ) : (
               <>
-                <Link2 size={15} color="#F9BA1C" />
+                <Link2 size={15} color="#f472b6" />
                 <span>Copy Shareable Link</span>
               </>
             )}
@@ -392,8 +392,8 @@ export default function MeetBookingClient({
                 width: '68px',
                 height: '68px',
                 borderRadius: '50%',
-                background: 'rgba(249,186,28,0.18)',
-                color: '#b47d00',
+                background: 'rgba(219,39,119,0.18)',
+                color: '#be185d',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -406,8 +406,8 @@ export default function MeetBookingClient({
             <span
               style={{
                 display: 'inline-block',
-                background: 'rgba(249,186,28,0.16)',
-                color: '#b47d00',
+                background: 'rgba(219,39,119,0.16)',
+                color: '#be185d',
                 padding: '6px 16px',
                 borderRadius: '999px',
                 fontSize: '11.5px',
@@ -667,7 +667,7 @@ export default function MeetBookingClient({
                       color: 'var(--n)',
                     }}
                   >
-                    <Clock size={13} color="#F9BA1C" />
+                    <Clock size={13} color="#db2777" />
                     Flexible Duration (30m – Hours)
                   </span>
 
@@ -684,7 +684,7 @@ export default function MeetBookingClient({
                       color: 'var(--n)',
                     }}
                   >
-                    <Video size={13} color="#4f46e5" />
+                    <Video size={13} color="#0f766e" />
                     Online or In-Person
                   </span>
                 </div>
@@ -838,9 +838,9 @@ export default function MeetBookingClient({
                             ? '#fef2f2'
                             : cell.disabled
                             ? 'transparent'
-                            : 'rgba(249,186,28,0.14)',
+                            : 'var(--s)',
                           color: isSelected
-                            ? 'var(--g)'
+                            ? 'var(--gl)'
                             : cell.isBusyDay
                             ? '#fca5a5'
                             : cell.disabled
@@ -914,9 +914,9 @@ export default function MeetBookingClient({
                               ? '#fef2f2'
                               : cell.disabled
                               ? 'transparent'
-                              : 'rgba(249,186,28,0.14)',
+                              : 'var(--s)',
                             color: isSelected
-                              ? 'var(--g)'
+                              ? 'var(--gl)'
                               : cell.isBusyDay
                               ? '#fca5a5'
                               : cell.disabled
@@ -963,7 +963,7 @@ export default function MeetBookingClient({
                       width: '8px',
                       height: '8px',
                       borderRadius: '50%',
-                      background: graphConnected ? '#16a34a' : '#f59e0b',
+                      background: graphConnected ? '#16a34a' : '#db2777',
                     }}
                   />
                   {graphConnected ? 'Outlook Live Sync' : 'Calendar Ready'}
@@ -1028,7 +1028,7 @@ export default function MeetBookingClient({
                       display: 'inline',
                       verticalAlign: '-2px',
                       marginRight: '6px',
-                      color: '#b47d00',
+                      color: '#be185d',
                     }}
                   />
                   {formatReadableDate(selectedDate)}
@@ -1113,12 +1113,12 @@ export default function MeetBookingClient({
                               background: isStartPicked
                                 ? 'var(--n)'
                                 : isWithinRange
-                                ? 'rgba(249,186,28,0.18)'
+                                ? 'rgba(219,39,119,0.18)'
                                 : isBusy
                                 ? '#f9fafb'
                                 : '#fff',
                               color: isStartPicked
-                                ? 'var(--g)'
+                                ? 'var(--gl)'
                                 : isBusy
                                 ? '#9ca3af'
                                 : 'var(--n)',
@@ -1183,7 +1183,7 @@ export default function MeetBookingClient({
                               display: 'inline',
                               verticalAlign: '-2px',
                               marginRight: '6px',
-                              color: '#b47d00',
+                              color: '#be185d',
                             }}
                           />
                           How long do you need? (End Time &amp; Duration)
@@ -1291,7 +1291,7 @@ export default function MeetBookingClient({
                         background:
                           meetingType === 'in-person' ? 'var(--n)' : '#fff',
                         color:
-                          meetingType === 'in-person' ? 'var(--g)' : 'var(--n)',
+                          meetingType === 'in-person' ? 'var(--gl)' : 'var(--n)',
                         fontWeight: 700,
                         fontSize: '13.5px',
                         cursor: 'pointer',
@@ -1319,7 +1319,7 @@ export default function MeetBookingClient({
                         background:
                           meetingType === 'online' ? 'var(--n)' : '#fff',
                         color:
-                          meetingType === 'online' ? 'var(--g)' : 'var(--n)',
+                          meetingType === 'online' ? 'var(--gl)' : 'var(--n)',
                         fontWeight: 700,
                         fontSize: '13.5px',
                         cursor: 'pointer',

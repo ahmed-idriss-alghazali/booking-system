@@ -12,7 +12,7 @@ function Toast({ message, type, onClose }) {
   const colors = {
     success: { bg: '#16a34a', icon: '✅' },
     error:   { bg: '#dc2626', icon: '❌' },
-    warning: { bg: '#d97706', icon: '⚠️' },
+    warning: { bg: '#be185d', icon: '⚠️' },
   }
   const { bg, icon } = colors[type] || colors.success
 
@@ -94,7 +94,7 @@ function RejectModal({ booking, onConfirm, onCancel, loading }) {
               background: 'var(--g, #f9fafb)', fontFamily: 'inherit', outline: 'none',
               lineHeight: '1.6',
             }}
-            onFocus={e => (e.target.style.borderColor = '#F9BA1C')}
+            onFocus={e => (e.target.style.borderColor = '#db2777')}
             onBlur={e => (e.target.style.borderColor = 'var(--ln, #d1d5db)')}
             autoFocus
           />

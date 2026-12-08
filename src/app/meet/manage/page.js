@@ -330,7 +330,7 @@ function ManageMeetingsContent() {
       style={{
         minHeight: '100vh',
         background:
-          'radial-gradient(ellipse at 70% 20%, #1F253C 0%, #111527 60%, #0A0D1B 100%)',
+          'radial-gradient(ellipse at 85% 0%, rgba(219,39,119,0.22) 0%, transparent 45%), radial-gradient(ellipse at 70% 20%, #27272a 0%, #18181b 60%, #09090b 100%)',
         padding: '44px 20px 80px',
       }}
     >
@@ -347,7 +347,7 @@ function ManageMeetingsContent() {
           }}
         >
           <div>
-            <div className="eb" style={{ marginBottom: '6px' }}>
+            <div className="eb" style={{ marginBottom: '6px', color: 'var(--gl)' }}>
               EXECUTIVE ASSISTANT PORTAL ({assistantEmail}) &bull; GM CALENDAR ({hostEmail})
             </div>
             <h1
@@ -372,9 +372,9 @@ function ManageMeetingsContent() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                background: 'rgba(249,186,28,0.16)',
-                color: '#F9BA1C',
-                border: '1px solid rgba(249,186,28,0.45)',
+                background: 'rgba(219,39,119,0.16)',
+                color: '#f472b6',
+                border: '1px solid rgba(219,39,119,0.45)',
                 padding: '10px 16px',
                 borderRadius: '999px',
                 fontSize: '12.5px',
@@ -449,7 +449,7 @@ function ManageMeetingsContent() {
               border: 'none',
               background:
                 activeTab === 'requests' ? 'var(--g)' : 'rgba(255,255,255,0.1)',
-              color: activeTab === 'requests' ? 'var(--n)' : '#fff',
+              color: '#fff',
               fontWeight: 700,
               fontSize: '13.5px',
               cursor: 'pointer',
@@ -472,7 +472,7 @@ function ManageMeetingsContent() {
               border: 'none',
               background:
                 activeTab === 'direct' ? 'var(--g)' : 'rgba(255,255,255,0.1)',
-              color: activeTab === 'direct' ? 'var(--n)' : '#fff',
+              color: '#fff',
               fontWeight: 700,
               fontSize: '13.5px',
               cursor: 'pointer',
@@ -492,13 +492,13 @@ function ManageMeetingsContent() {
                   ? '#dcfce7'
                   : banner.type === 'error'
                   ? '#fee2e2'
-                  : '#fef3c7',
+                  : '#ede9fe',
               color:
                 banner.type === 'success'
                   ? '#15803d'
                   : banner.type === 'error'
                   ? '#dc2626'
-                  : '#92400e',
+                  : '#6d28d9',
               padding: '16px 20px',
               borderRadius: '14px',
               fontWeight: 600,
@@ -610,7 +610,7 @@ function ManageMeetingsContent() {
                         background:
                           directType === 'in-person' ? 'var(--n)' : '#fff',
                         color:
-                          directType === 'in-person' ? 'var(--g)' : 'var(--n)',
+                          directType === 'in-person' ? 'var(--gl)' : 'var(--n)',
                         fontWeight: 700,
                         fontSize: '13px',
                         cursor: 'pointer',
@@ -637,7 +637,7 @@ function ManageMeetingsContent() {
                         background:
                           directType === 'online' ? 'var(--n)' : '#fff',
                         color:
-                          directType === 'online' ? 'var(--g)' : 'var(--n)',
+                          directType === 'online' ? 'var(--gl)' : 'var(--n)',
                         fontWeight: 700,
                         fontSize: '13px',
                         cursor: 'pointer',
@@ -710,7 +710,7 @@ function ManageMeetingsContent() {
                                 ? '#f3f4f6'
                                 : '#fff',
                               color: isPicked
-                                ? 'var(--g)'
+                                ? 'var(--gl)'
                                 : isBusy
                                 ? '#9ca3af'
                                 : 'var(--n)',
@@ -917,7 +917,7 @@ function ManageMeetingsContent() {
                     gap: '10px',
                   }}
                 >
-                  <Clock size={20} color="#F9BA1C" />
+                  <Clock size={20} color="#db2777" />
                   Pending Assistant Confirmation ({pendingList.length})
                 </h2>
 
@@ -976,7 +976,7 @@ function ManageMeetingsContent() {
                       <div
                         key={req.id}
                         style={{
-                          background: isHighlighted ? '#fffbeb' : 'var(--s)',
+                          background: isHighlighted ? '#fdf2f8' : 'var(--s)',
                           borderRadius: '14px',
                           padding: '22px 24px',
                           borderLeft: '4px solid var(--g)',
@@ -1052,8 +1052,8 @@ function ManageMeetingsContent() {
                                   borderRadius: '999px',
                                   fontSize: '11.5px',
                                   fontWeight: 700,
-                                  background: isOnline ? '#e0e7ff' : '#fef3c7',
-                                  color: isOnline ? '#4338ca' : '#92400e',
+                                  background: isOnline ? '#ccfbf1' : '#ede9fe',
+                                  color: isOnline ? '#0f766e' : '#6d28d9',
                                 }}
                               >
                                 {isOnline ? (
@@ -1082,7 +1082,7 @@ function ManageMeetingsContent() {
                                   display: 'inline',
                                   verticalAlign: '-2px',
                                   marginRight: '6px',
-                                  color: '#b47d00',
+                                  color: '#be185d',
                                 }}
                               />
                               {req.date} &bull; {formatTime12h(req.start)} –{' '}
@@ -1155,7 +1155,7 @@ function ManageMeetingsContent() {
                                       display: 'inline',
                                       verticalAlign: '-2px',
                                       marginRight: '5px',
-                                      color: '#4f46e5',
+                                      color: '#0f766e',
                                     }}
                                   />
                                   Paste Online Meeting Link to Confirm *
@@ -1168,7 +1168,7 @@ function ManageMeetingsContent() {
                                       display: 'inline',
                                       verticalAlign: '-2px',
                                       marginRight: '5px',
-                                      color: '#b47d00',
+                                      color: '#be185d',
                                     }}
                                   />
                                   State In-Person Meeting Place / Location to Confirm *
@@ -1345,7 +1345,7 @@ function ManageMeetingsContent() {
                               style={{
                                 fontSize: '11.5px',
                                 fontWeight: 700,
-                                color: isOnline ? '#4338ca' : '#92400e',
+                                color: isOnline ? '#0f766e' : '#6d28d9',
                                 marginLeft: '6px',
                               }}
                             >
@@ -1386,7 +1386,7 @@ function ManageMeetingsContent() {
                                   display: 'inline-flex',
                                   alignItems: 'center',
                                   gap: '5px',
-                                  background: '#4f46e5',
+                                  background: '#0f766e',
                                   color: '#fff',
                                   padding: '6px 14px',
                                   borderRadius: '999px',

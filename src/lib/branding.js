@@ -14,5 +14,5 @@ export const BRAND = {
   shortName: process.env.NEXT_PUBLIC_ORG_SHORT_NAME || 'TC',
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'info@example.com',
   website: process.env.NEXT_PUBLIC_WEBSITE || 'www.example.com',
-  accent: process.env.NEXT_PUBLIC_BRAND_ACCENT || '#F9BA1C',
+  accent: process.env.NEXT_PUBLIC_BRAND_ACCENT || '#db2777',
 }

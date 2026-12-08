@@ -225,8 +225,8 @@ function buildAcceptanceHtml({ customerName, room, date, start, end, purpose }) 
 
         <!-- Header -->
         <tr>
-          <td style="background:linear-gradient(135deg,#111527 0%,#1e2745 100%);padding:36px 40px;text-align:center;">
-            <div style="font-size:30px;font-weight:900;color:#F9BA1C;letter-spacing:3px;">${shortName}</div>
+          <td style="background:linear-gradient(135deg,#18181b 0%,#3f3f46 100%);padding:36px 40px;text-align:center;">
+            <div style="font-size:30px;font-weight:900;color:#f472b6;letter-spacing:3px;">${shortName}</div>
             <div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:4px;text-transform:uppercase;margin-top:4px;">${brandName}</div>
           </td>
         </tr>
@@ -241,8 +241,8 @@ function buildAcceptanceHtml({ customerName, room, date, start, end, purpose }) 
         <!-- Greeting -->
         <tr>
           <td style="padding:28px 40px 0;">
-            <h2 style="color:#111527;font-size:21px;margin:0 0 14px 0;">Dear ${safeName},</h2>
-            <p style="color:#4b5563;font-size:15px;line-height:1.75;margin:0;">
+            <h2 style="color:#18181b;font-size:21px;margin:0 0 14px 0;">Dear ${safeName},</h2>
+            <p style="color:#52525b;font-size:15px;line-height:1.75;margin:0;">
               We are pleased to inform you that your event booking request has been <strong style="color:#15803d;">officially approved</strong> by ${brandName} management. Your event details are confirmed below.
             </p>
           </td>
@@ -251,29 +251,29 @@ function buildAcceptanceHtml({ customerName, room, date, start, end, purpose }) 
         <!-- Booking Details Card -->
         <tr>
           <td style="padding:24px 40px 0;">
-            <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8faff;border-radius:10px;border-left:5px solid #F9BA1C;overflow:hidden;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#fafafa;border-radius:10px;border-left:5px solid #db2777;overflow:hidden;">
               <tr>
                 <td style="padding:16px 24px;border-bottom:1px solid #e5e7eb;">
                   <div style="font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;">Room / Venue</div>
-                  <div style="font-size:17px;font-weight:700;color:#111527;margin-top:5px;">${safeRoom}</div>
+                  <div style="font-size:17px;font-weight:700;color:#18181b;margin-top:5px;">${safeRoom}</div>
                 </td>
               </tr>
               <tr>
                 <td style="padding:16px 24px;border-bottom:1px solid #e5e7eb;">
                   <div style="font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;">Date</div>
-                  <div style="font-size:17px;font-weight:700;color:#111527;margin-top:5px;">${safeDate}</div>
+                  <div style="font-size:17px;font-weight:700;color:#18181b;margin-top:5px;">${safeDate}</div>
                 </td>
               </tr>
               <tr>
                 <td style="padding:16px 24px;${safePurpose ? 'border-bottom:1px solid #e5e7eb;' : ''}">
                   <div style="font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;">Time</div>
-                  <div style="font-size:17px;font-weight:700;color:#111527;margin-top:5px;">${safeStart} &ndash; ${safeEnd}</div>
+                  <div style="font-size:17px;font-weight:700;color:#18181b;margin-top:5px;">${safeStart} &ndash; ${safeEnd}</div>
                 </td>
               </tr>
               ${safePurpose ? `<tr>
                 <td style="padding:16px 24px;">
                   <div style="font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;">Purpose</div>
-                  <div style="font-size:15px;color:#374151;margin-top:5px;">${safePurpose}</div>
+                  <div style="font-size:15px;color:#3f3f46;margin-top:5px;">${safePurpose}</div>
                 </td>
               </tr>` : ''}
             </table>
@@ -283,7 +283,7 @@ function buildAcceptanceHtml({ customerName, room, date, start, end, purpose }) 
         <!-- Instructions -->
         <tr>
           <td style="padding:24px 40px 0;">
-            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:18px 20px;font-size:13px;color:#78350f;line-height:1.8;">
+            <div style="background:#fdf2f8;border:1px solid #fbcfe8;border-radius:8px;padding:18px 20px;font-size:13px;color:#831843;line-height:1.8;">
               &#128204; <strong>Please arrive 15 minutes early</strong> to allow time for room setup.<br/>
               &#128273; Collect your room access key from the <strong>reception desk</strong> on arrival.<br/>
               &#128222; For assistance, contact us at <strong>${contactEmail}</strong>
@@ -298,11 +298,11 @@ function buildAcceptanceHtml({ customerName, room, date, start, end, purpose }) 
               <tr>
                 <td style="border-top:1px solid #e5e7eb;padding-top:24px;">
                   <div style="font-size:13px;color:#9ca3af;">Best regards,</div>
-                  <div style="font-size:16px;font-weight:700;color:#111527;margin-top:4px;">${brandName}</div>
+                  <div style="font-size:16px;font-weight:700;color:#18181b;margin-top:4px;">${brandName}</div>
                   <div style="font-size:12px;color:#b0b7c3;margin-top:8px;">${contactEmail} &nbsp;|&nbsp; ${website}</div>
                 </td>
                 <td align="right" style="border-top:1px solid #e5e7eb;padding-top:24px;vertical-align:bottom;">
-                  <span style="font-size:22px;font-weight:900;color:#F9BA1C;letter-spacing:2px;">${shortName}</span>
+                  <span style="font-size:22px;font-weight:900;color:#db2777;letter-spacing:2px;">${shortName}</span>
                 </td>
               </tr>
             </table>
@@ -345,8 +345,8 @@ function buildRejectionHtml({ customerName, room, date, start, end, rejectionRea
 
         <!-- Header -->
         <tr>
-          <td style="background:linear-gradient(135deg,#111527 0%,#1e2745 100%);padding:36px 40px;text-align:center;">
-            <div style="font-size:30px;font-weight:900;color:#F9BA1C;letter-spacing:3px;">${shortName}</div>
+          <td style="background:linear-gradient(135deg,#18181b 0%,#3f3f46 100%);padding:36px 40px;text-align:center;">
+            <div style="font-size:30px;font-weight:900;color:#f472b6;letter-spacing:3px;">${shortName}</div>
             <div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:4px;text-transform:uppercase;margin-top:4px;">${brandName}</div>
           </td>
         </tr>
@@ -361,8 +361,8 @@ function buildRejectionHtml({ customerName, room, date, start, end, rejectionRea
         <!-- Greeting -->
         <tr>
           <td style="padding:28px 40px 0;">
-            <h2 style="color:#111527;font-size:21px;margin:0 0 14px 0;">Dear ${safeName},</h2>
-            <p style="color:#4b5563;font-size:15px;line-height:1.75;margin:0;">
+            <h2 style="color:#18181b;font-size:21px;margin:0 0 14px 0;">Dear ${safeName},</h2>
+            <p style="color:#52525b;font-size:15px;line-height:1.75;margin:0;">
               Thank you for your interest in using ${brandName} facilities. After careful review, we regret to inform you that your event request could <strong style="color:#dc2626;">not be approved</strong> at this time.
             </p>
           </td>
@@ -371,23 +371,23 @@ function buildRejectionHtml({ customerName, room, date, start, end, rejectionRea
         <!-- Request Details Card -->
         <tr>
           <td style="padding:24px 40px 0;">
-            <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8faff;border-radius:10px;border-left:5px solid #dc2626;overflow:hidden;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#fafafa;border-radius:10px;border-left:5px solid #dc2626;overflow:hidden;">
               <tr>
                 <td style="padding:16px 24px;border-bottom:1px solid #e5e7eb;">
                   <div style="font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;">Room Requested</div>
-                  <div style="font-size:17px;font-weight:700;color:#111527;margin-top:5px;">${safeRoom}</div>
+                  <div style="font-size:17px;font-weight:700;color:#18181b;margin-top:5px;">${safeRoom}</div>
                 </td>
               </tr>
               <tr>
                 <td style="padding:16px 24px;border-bottom:1px solid #e5e7eb;">
                   <div style="font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;">Date</div>
-                  <div style="font-size:17px;font-weight:700;color:#111527;margin-top:5px;">${safeDate}</div>
+                  <div style="font-size:17px;font-weight:700;color:#18181b;margin-top:5px;">${safeDate}</div>
                 </td>
               </tr>
               <tr>
                 <td style="padding:16px 24px;">
                   <div style="font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;">Time</div>
-                  <div style="font-size:17px;font-weight:700;color:#111527;margin-top:5px;">${safeStart} &ndash; ${safeEnd}</div>
+                  <div style="font-size:17px;font-weight:700;color:#18181b;margin-top:5px;">${safeStart} &ndash; ${safeEnd}</div>
                 </td>
               </tr>
             </table>
@@ -397,9 +397,9 @@ function buildRejectionHtml({ customerName, room, date, start, end, rejectionRea
         <!-- Rejection Reason -->
         <tr>
           <td style="padding:24px 40px 0;">
-            <div style="background:#fff8f0;border:1px solid #fcd7aa;border-radius:8px;padding:20px 24px;">
-              <div style="font-size:11px;font-weight:700;color:#c2410c;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Reason for Rejection</div>
-              <p style="color:#374151;font-size:15px;margin:0;line-height:1.75;">${safeReason}</p>
+            <div style="background:#fdf2f8;border:1px solid #fbcfe8;border-radius:8px;padding:20px 24px;">
+              <div style="font-size:11px;font-weight:700;color:#be185d;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Reason for Rejection</div>
+              <p style="color:#3f3f46;font-size:15px;margin:0;line-height:1.75;">${safeReason}</p>
             </div>
           </td>
         </tr>
@@ -422,11 +422,11 @@ function buildRejectionHtml({ customerName, room, date, start, end, rejectionRea
               <tr>
                 <td style="border-top:1px solid #e5e7eb;padding-top:24px;">
                   <div style="font-size:13px;color:#9ca3af;">Best regards,</div>
-                  <div style="font-size:16px;font-weight:700;color:#111527;margin-top:4px;">${brandName}</div>
+                  <div style="font-size:16px;font-weight:700;color:#18181b;margin-top:4px;">${brandName}</div>
                   <div style="font-size:12px;color:#b0b7c3;margin-top:8px;">${contactEmail} &nbsp;|&nbsp; ${website}</div>
                 </td>
                 <td align="right" style="border-top:1px solid #e5e7eb;padding-top:24px;vertical-align:bottom;">
-                  <span style="font-size:22px;font-weight:900;color:#F9BA1C;letter-spacing:2px;">${shortName}</span>
+                  <span style="font-size:22px;font-weight:900;color:#db2777;letter-spacing:2px;">${shortName}</span>
                 </td>
               </tr>
             </table>

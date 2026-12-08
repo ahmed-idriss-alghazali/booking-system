@@ -77,14 +77,14 @@ async function main() {
           contentType: 'HTML',
           content: `
 <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:32px;">
-  <div style="background:#111527;padding:24px;border-radius:8px 8px 0 0;text-align:center;">
-    <span style="font-size:24px;font-weight:900;color:#F9BA1C;letter-spacing:3px;">TC</span>
+  <div style="background:#18181b;padding:24px;border-radius:8px 8px 0 0;text-align:center;">
+    <span style="font-size:24px;font-weight:900;color:#f472b6;letter-spacing:3px;">TC</span>
   </div>
   <div style="background:#f9fafb;padding:24px;border-radius:0 0 8px 8px;border:1px solid #e5e7eb;">
-    <h2 style="color:#111527;margin:0 0 12px;">&#10003; Graph API Email Working!</h2>
-    <p style="color:#374151;">Microsoft Graph API is configured correctly. No SMTP needed.</p>
-    <p style="color:#374151;">The system can now send:</p>
-    <ul style="color:#374151;"><li>Acceptance emails</li><li>Rejection emails</li><li>Custom emails</li></ul>
+    <h2 style="color:#18181b;margin:0 0 12px;">&#10003; Graph API Email Working!</h2>
+    <p style="color:#3f3f46;">Microsoft Graph API is configured correctly. No SMTP needed.</p>
+    <p style="color:#3f3f46;">The system can now send:</p>
+    <ul style="color:#3f3f46;"><li>Acceptance emails</li><li>Rejection emails</li><li>Custom emails</li></ul>
     <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0;"/>
     <p style="color:#9ca3af;font-size:12px;">Tested at: ${new Date().toISOString()}</p>
   </div>

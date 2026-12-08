@@ -31,8 +31,8 @@ export default function BookingAcceptedEmail({ customerName, room, date, start, 
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' };
 const container = { margin: '0 auto', padding: '40px 20px', maxWidth: '600px' };
-const h1 = { color: '#111527', fontSize: '26px', fontWeight: 'bold', marginBottom: '24px' };
-const text = { color: '#2A2E40', fontSize: '16px', lineHeight: '24px', marginBottom: '16px' };
-const section = { backgroundColor: '#F4F3EE', padding: '24px', borderRadius: '8px', margin: '24px 0', borderLeft: '4px solid #F9BA1C' };
-const details = { color: '#111527', fontSize: '16px', margin: '8px 0', letterSpacing: '0.5px' };
-const footer = { color: '#6B6F85', fontSize: '14px', marginTop: '32px', fontStyle: 'italic' };
+const h1 = { color: '#18181b', fontSize: '26px', fontWeight: 'bold', marginBottom: '24px' };
+const text = { color: '#27272a', fontSize: '16px', lineHeight: '24px', marginBottom: '16px' };
+const section = { backgroundColor: '#f4f4f5', padding: '24px', borderRadius: '8px', margin: '24px 0', borderLeft: '4px solid #db2777' };
+const details = { color: '#18181b', fontSize: '16px', margin: '8px 0', letterSpacing: '0.5px' };
+const footer = { color: '#71717a', fontSize: '14px', marginTop: '32px', fontStyle: 'italic' };

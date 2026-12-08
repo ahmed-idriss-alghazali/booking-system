@@ -140,7 +140,7 @@ export default function BookingModal({ room, onClose }) {
           {step === 2 && (
             <form onSubmit={handleSubmit}>
               <div className="mb-4" style={{ padding: '16px', background: 'var(--s)', borderRadius: '8px' }}>
-                <p style={{ fontWeight: 'bold' }}>Selected Time:</p>
+                <p style={{ fontWeight: 'bold', color: 'var(--n)' }}>Selected Time:</p>
                 <p style={{ color: 'var(--m)', fontSize: '14px' }}>
                   {new Date(selectedSlot.start).toLocaleString()} - {new Date(selectedSlot.end).toLocaleTimeString()}
                 </p>
